@@ -1,0 +1,8 @@
+.idea/
+*.json
+firebase/
+.env
+*.key
+*.pem
+target/
+build/

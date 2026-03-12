@@ -1,0 +1,83 @@
+.logo {
+    width: 160px;
+    height: 60px;
+  }
+  
+  .logo-container {
+    display: flex;
+    justify-content: start;
+    margin-bottom: 20px;
+  }
+  
+  .verify-container {
+    width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  .verify-form {
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-navigation {
+    margin-top: 20px;
+  }
+  
+  .btn-primary {
+    background-color: #007bff;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+  
+    &:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+  
+    &:disabled {
+      background-color: #d6d6d6;
+      cursor: not-allowed;
+    }
+  }
+  
+  .text-muted {
+    font-size: 0.875rem;
+  }
+  
+  @media (max-width: 768px) {
+    .login-form {
+      padding: 15px;
+    }
+  
+    .login-container {
+      padding: 20px;
+    }
+  }

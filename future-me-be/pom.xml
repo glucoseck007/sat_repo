@@ -1,0 +1,28 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.yourcompany</groupId>
+  <artifactId>all-repos</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>All Repos</name>
+
+  <modules>
+    <module>repo-api-gateway</module>
+    <module>repo-common-framework</module>
+    <module>repo-common-notification</module>
+    <module>repo-common-parent</module>
+    <module>repo-common-storage</module>
+    <module>repo-ex-api</module>
+    <module>repo-ex-common</module>
+    <module>repo-ex-core</module>
+    <module>repo-id-api</module>
+    <module>repo-id-auth</module>
+    <module>repo-id-common</module>
+  </modules>
+
+</project>

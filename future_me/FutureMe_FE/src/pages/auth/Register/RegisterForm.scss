@@ -1,0 +1,65 @@
+/* RegisterForm.scss */
+.logo {
+  width: 160px;
+  height: 60px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+
+.register-container {
+  width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Button container styling */
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Override feedback color if needed */
+.form-control-feedback {
+  font-size: 0.875rem;
+  color: red;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .register-container {
+    width: auto;
+    margin: 10px;
+    padding: 10px;
+  }
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+  .button-container {
+    justify-content: center;
+  }
+}
+

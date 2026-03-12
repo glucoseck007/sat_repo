@@ -1,0 +1,160 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .header__logo {
+    margin-left: 100px;
+    img {
+      width: 130px;
+      transition: transform 0.3s ease;
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .header__nav {
+    margin-right: 100px;
+
+    .header__nav-list {
+      display: flex;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      gap: 25px;
+    }
+
+    .header__nav-item {
+      position: relative;
+      .header__nav-link {
+        color: #160d66;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      &:hover {
+        .header__nav-link {
+          color: #ffc107;
+        }
+      }
+    }
+  }
+
+  .header__nav-item-home {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .header__nav-icon {
+      color: #160d66;
+      transition: color 0.3s ease;
+      margin-bottom: 6px;
+    }
+
+    &:hover {
+      .header__nav-icon,
+      .header__nav-link {
+        color: #ffc107;
+      }
+    }
+  }
+
+  .header__nav-item-login {
+    &:hover {
+      background-color: #160d66 !important;
+      color: #fff !important;
+    }
+  }
+
+  .header__nav-item-register {
+    font-size: 18px;
+    .header__nav-link {
+      color: #666;
+      text-decoration: underline;
+      &:hover {
+        text-decoration: none;
+        color: #ffc107;
+      }
+    }
+  }
+
+  .header__user-dropdown {
+    position: relative;
+
+    .header__user-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+
+      .header__user-icon {
+        color: #160d66;
+      }
+
+      .header__username {
+        color: #160d66;
+        font-weight: 500;
+        font-size: 18px;
+      }
+    }
+
+    .header__dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: 5px;
+      background-color: #fff;
+      border-radius: 5px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      padding: 8px 0;
+      z-index: 1000;
+
+      .header__dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        color: #160d66;
+        text-decoration: none;
+        background: none;
+        border: none;
+        width: 100%;
+        text-align: left;
+        font-size: 16px;
+
+        &:hover {
+          background-color: #f5f5f5;
+          color: #ffc107;
+        }
+      }
+
+      .header__logout-btn {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .vl {
+    border-left: 1px solid #ccc;
+    height: 24px;
+    margin: 0 15px;
+  }
+}

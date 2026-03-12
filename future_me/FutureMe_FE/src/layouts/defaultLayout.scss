@@ -1,0 +1,32 @@
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; // Đảm bảo chiều cao tối thiểu là chiều cao của viewport
+
+  // Phần nội dung chính sẽ chiếm phần không gian còn lại
+  &__content {
+    flex: 1;
+    background: #fffdff00; 
+  }
+}
+
+.auth-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url("../assets/images/auth-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  // Phần nội dung chính sẽ chiếm phần không gian còn lại
+  &__content {
+    flex: 1;
+    display: flex;
+    justify-content: center; // Căn giữa theo chiều ngang
+    align-items: center; // Căn giữa theo chiều dọc
+    padding: 20px;
+
+  }
+}

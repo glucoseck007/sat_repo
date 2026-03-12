@@ -1,0 +1,123 @@
+.user-profile-page {
+  background: linear-gradient(135deg, #f0f2f5, #dfe4ea);
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  .profile-wrapper {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .profile-nav {
+    background-color: #1abc9c;
+    padding: 2rem;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 3px solid #16a085;
+
+    .nav {
+      margin-top: 2rem;
+      width: 100%;
+
+      .nav-link {
+        margin-bottom: 0.5rem;
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        font-weight: 500;
+        border: none;
+        border-radius: 25px;
+        padding: 0.75rem 1.5rem;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        display: flex;
+        align-items: center;
+
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.4);
+          transform: scale(1.02);
+        }
+
+        &.active {
+          background-color: #ffffff;
+          color: #1abc9c;
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+
+  .profile-details {
+    padding: 2rem;
+    background: #f8f9fa;
+    min-height: 100%;
+  }
+
+  .profile-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .status-card {
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    &.yellow {
+      background-color: #fef2d7;
+    }
+
+    &.red {
+      background-color: #f8d7da;
+    }
+
+    .status-circle {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}
+
+.performance-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 days of the week */
+  grid-gap: 5px;
+  margin-top: 20px;
+}
+
+.performance-week {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+}
+
+.performance-cell {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background-color: #e0e0e0; /* Default inactive color */
+  transition: background-color 0.3s ease;
+}
+
+.performance-cell.active {
+  background-color: #27ae60; /* Active cells with green color */
+}
+
+.performance-cell.inactive {
+  background-color: #e0e0e0; /* Inactive cells with grey color */
+}

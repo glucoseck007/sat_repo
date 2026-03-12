@@ -1,0 +1,65 @@
+aws:
+  secretsmanager:
+    region: ap-southeast-1
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+spring:
+  # AWS Secrets Manager
+#  config:
+#    import: aws-secretsmanager:/key/jwt/public-key
+  # AWS ElastiCache Redis OSS
+  redis:
+#    host: clustercfg.redis-token.e27ikb.apse1.cache.amazonaws.com
+    host: localhost
+    port: 6379
+    ssl: false
+  # Hibernate properties (JPA)
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
+      hibernate.format_sql: true
+  datasource:
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+      idle-timeout: 60000
+      max-lifetime: 1800000
+#  config:
+#    import:
+#      - aws-secretsmanager:/key/jwt/private-key
+jwt:
+  external:
+    public-key: |
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAppv/HHkLLstWrJKVa4lA
+      l8O9VuxG7QcWJUWfbIv1TR74LUuGGoVgBGbnsyTormVVcVd2MVeyeetn33KIQWMi
+      T51QWIZOSnGKI+KSqmjlZKRS9TeRaPJdQf//AC4XDalsy3H91pDazgD5QIlmaCCI
+      94MDKX9x1Y/MTbsCqf7ZML+cxLzYhbU2xGrITKXXwGurjVhH+VHdMWOq8K7UXX09
+      euSCekPBpiB5Dt5Bn88pMxg5v251Ro0dxralRihTkF6aGthI4gPwB6owi3S3BYqQ
+      mP10wdxPiyYhWdrKMgLHfDn5sdY7lmayh9mWrvxCPqXr59EBwc4xCTsmSMHEqIe1
+      JwIDAQAB
+      -----END PUBLIC KEY-----
+  internal:
+    public-key: |
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqYcUL0YcqGwMggpWXjDo
+      eVMhQ8bKXXcet/VHf3TuoaJUhxprDH/8pGbGJK7v2xaqR8hN1cw8GEJkNdY7lwiT
+      jScxzIHEF7fSww5ngGhVugKmVSPQz98p8wYC7UxriIFbl7Dz/Z89/rX/CpR/Mq3N
+      Jb+xWbeo/t0/jwPohJoBbI8CCk35qVvUNslFt2/PA/xT0rccJaDpuU30+ZzCC7xy
+      sphPESrC5mH0py4cYRF1dqeo3SCrvYw4ABlI2AshV17ivnVXKXfmtuBRnoXF4mts
+      9z3IrZimVGAB8rBfmfBnbkTo5MJ47pMHLp6RFe6uNq3ORMB2TdevzULLqdZl9nnh
+      gQIDAQAB
+      -----END PUBLIC KEY-----
+fm:
+  app:
+    host: http://localhost:8080
+logging:
+  level:
+    org:
+      springframework:
+        data:
+          redis=DEBUG:

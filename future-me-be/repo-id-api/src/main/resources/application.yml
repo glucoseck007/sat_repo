@@ -1,0 +1,6 @@
+server:
+  port: 8083
+spring:
+  config:
+    import:
+      - classpath:/application-id-common.yml

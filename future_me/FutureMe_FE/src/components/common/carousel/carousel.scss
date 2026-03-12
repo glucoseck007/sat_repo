@@ -1,0 +1,71 @@
+.carousel {
+    position: relative;
+    height: 90vh;
+    overflow: hidden;
+
+    .button-experience {
+      margin-top: 24px;
+      display: flex;
+      justify-self: center;
+    }
+
+    .carousel-content {
+        position: absolute;
+        h2 {
+            color: #ff5e16;
+            text-align: center;
+            font-size: 58px;
+        }
+
+        p {
+            color: #160d66;
+
+            text-align: center;
+            font-size: 24px;
+        }
+    }
+  
+    &-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+  
+      &.active {
+        opacity: 1;
+      }
+  
+      h2 {
+        font-size: 3rem;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+    }
+  
+    &-indicators {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+      
+      .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        border: none;
+        cursor: pointer;
+  
+        &.active {
+          background: white;
+        }
+      }
+    }
+  }
+  

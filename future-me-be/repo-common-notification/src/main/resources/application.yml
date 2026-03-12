@@ -1,0 +1,36 @@
+server:
+  port: 8085
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  config:
+    import: classpath:/application-common-framework.yml
+  kafka:
+    bootstrap-servers: localhost:29092
+    consumer:
+      group-id: future-me
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    listener:
+      missing-topics-fatal: false
+    properties:
+      spring.json.trusted.packages: "*"  # Allows deserializing custom objects
+otp:
+  expiry:
+    minutes: 5
+
+mailgun:
+  api-key: ${MAILGUN_API_KEY}
+  domain: mg.thanhtung.me
+  from: postmaster@mg.thanhtung.me
+  name: FutureMe Support
+#    api-key: ""
+#    domain: ""
+#    from: ""
+#    name: ""
+
+

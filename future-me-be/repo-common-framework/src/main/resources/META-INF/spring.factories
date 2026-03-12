@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  co.fm.common.framework.config.AwsSnsConfig, \
+  co.fm.common.framework.config.WebMvcConfig, \
+  co.fm.common.framework.config.WebClientConfig, \
+  co.fm.common.framework.config.JwtPublicUtilConfig

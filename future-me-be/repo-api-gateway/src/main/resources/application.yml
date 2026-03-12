@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: api-gateway
+  main:
+    web-application-type: reactive
+  config:
+    import: classpath:/application-common-framework.yml
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  cloud:
+    gateway:
+      routes:
+        - id: storage_service
+          uri: http://localhost:8084
+          predicates:
+            - Path=${app.api-prefix}/storage/**
+          filters:
+            - StripPrefix=${app.strip-prefix}
+        - id: identity_auth_service
+          uri: http://localhost:8081
+          predicates:
+            - Path=${app.api-prefix}/auth/**
+          filters:
+            - StripPrefix=${app.strip-prefix}
+        - id: identity_api_service
+          uri: http://localhost:8083
+          predicates:
+            - Path=${app.api-prefix}/id/**
+          filters:
+            - StripPrefix=${app.strip-prefix}
+        - id: sat_api_exam_service
+          uri: http://localhost:8082
+          predicates:
+            - Path=${app.api-prefix}/ex/**
+          filters:
+            - StripPrefix=${app.strip-prefix}
+        - id: pe_api_service
+          uri: http://localhost:8087
+          predicates:
+            - Path=${app.api-prefix}/pe/**
+          filters:
+            - StripPrefix=${app.strip-prefix}
+            #            - name: RequestRateLimiter
+            #              args:
+            #                redis-rate-limiter.replenishRate: 10
+            #                redis-rate-limiter.burstCapacity: 20
+server:
+  port: 8080
+app:
+  api-prefix: /api/v1
+  strip-prefix: 3
+jwt:
+  internal:
+    private-key: |
+      -----BEGIN RSA PRIVATE KEY-----
+      MIIEogIBAAKCAQEAqYcUL0YcqGwMggpWXjDoeVMhQ8bKXXcet/VHf3TuoaJUhxpr
+      DH/8pGbGJK7v2xaqR8hN1cw8GEJkNdY7lwiTjScxzIHEF7fSww5ngGhVugKmVSPQ
+      z98p8wYC7UxriIFbl7Dz/Z89/rX/CpR/Mq3NJb+xWbeo/t0/jwPohJoBbI8CCk35
+      qVvUNslFt2/PA/xT0rccJaDpuU30+ZzCC7xysphPESrC5mH0py4cYRF1dqeo3SCr
+      vYw4ABlI2AshV17ivnVXKXfmtuBRnoXF4mts9z3IrZimVGAB8rBfmfBnbkTo5MJ4
+      7pMHLp6RFe6uNq3ORMB2TdevzULLqdZl9nnhgQIDAQABAoIBAF6bkbooKIodcoWH
+      +1cpeDNtHx1R7VFnzu7epX4N5bayfvW+2orpSjb9XArQze64oWLZ+AYeqlLnikE5
+      Q5wwHxghDXuR17tczPQqL7zLfTwHioftKvU3F5QWgL+pbEGL32+yQxgBLHnfW2uu
+      H6ZKtDgi2Hi3NEq3cmb/yV1nDPBlnL73hSuu28DHYzB8noF267dvwnI3lWM8mjBI
+      Qpc0g0hbGHWdl/i7NzDmZsi4i+/OvDe/M8uzlz3WfPNRhI5QYLYYdt1df8cPsHpB
+      BuDDTGzTTsaba1rSv9VpYM3HchKw7mfPU6gOzJeaA2q0zqkAD4I5XEAG0GSg5Ik6
+      riNrIKECgYEA6TZSNUxj7yRcXHjSpSa9cuYcFBCwqXl6gYIefI4WY33bl6MQxMuE
+      UW98DuqnXYzQGAo0nu2A92dOby7uqw2+pe89oIvJZlITUaqETnQYBKmzjB6cdQ+b
+      VUq71aQA3tnoRIKaFUvBteAlz9X/Shg0AKQDigtsrQ53nA25uoKV2NUCgYEAuhe5
+      C/lEY65+Evn9+Ul9cilZ2lx1kP1qKyCupVwdAXBbOL99zvfNziNCgrl13KrJKRoR
+      slSpMlX6Gvs5440UpWu36NwPB99PVXk5TPkx3xkA6LR8tCTLNRbf/KHtA8UZdAL6
+      91R2Q3HXzRLpp+rpkVwxVdu6T+z+1Y2keoaDu/0CgYAdgq8yaWE38KzzUqKtHVLZ
+      yD6DV31TZLjYzINZFY3FtzZjYNINZQdwWqAjLxRQpTHr6NaxybIJHHxzW0f+QzX9
+      v2FYAHhSx04EhoRJfS1Q4byDnZgExB3O1C8ioKcvi/l1OeWPjk+L2TpPq2+ri5aB
+      AkAkZr+wwmTmTWJUNJQLpQKBgEfW6KTqsbAZqKoCwD0AVeFAfWOC1hAHBHlpwIIt
+      sTTg/xZFNngzycuOaRq2Jf3uIIIxgitp63d3IXpRCeQCjrndf73xVgwf9Sx2A9zn
+      Ro1txaAQLSQOIDR6hDWu/SS7bjwO+nuIq68Vv813Q6SDV2+6O4F9tcstHqOqbpiu
+      XSSxAoGAQjHuVkQx/GEHYw/D0skxTFKJIvpwAoxLf715Y6YPQk1v6COujPBBEprW
+      7tUgjFSGfHxEdAefjxzuf1RY6k6lVgsdrHDht0kXV2t/2IPHzAbMc14G5oHMalZ9
+      biM8u/aF06sQAPtR47nMO6zxa+311Cegf5z1+qzbvRqjTFA3I8A=
+      -----END RSA PRIVATE KEY-----

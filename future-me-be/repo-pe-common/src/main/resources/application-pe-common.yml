@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:mysql://47.83.134.127:3306/pe_db_database
+    username: admin
+    password: Connect2024
+  config:
+    import: classpath:/application-common-framework.yml

@@ -1,0 +1,69 @@
+server:
+  port: 8081
+spring:
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
+  jpa:
+    defer-datasource-initialization: true
+  redis:
+    host: localhost
+    port: 6379
+    ssl: false
+  config:
+    import:
+      - classpath:/application-id-common.yml
+  kafka:
+    bootstrap-servers: localhost:29092
+    consumer:
+      group-id: future-me
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    listener:
+      missing-topics-fatal: false
+outbound:
+  identity:
+    client-id: "<clientId>"
+    client-secret: "<clientSecret>"
+    redirect-uri: "http://localhost:3000/authenticate"
+
+jwt:
+  private-key: |
+    -----BEGIN RSA PRIVATE KEY-----
+    MIIEogIBAAKCAQEAppv/HHkLLstWrJKVa4lAl8O9VuxG7QcWJUWfbIv1TR74LUuG
+    GoVgBGbnsyTormVVcVd2MVeyeetn33KIQWMiT51QWIZOSnGKI+KSqmjlZKRS9TeR
+    aPJdQf//AC4XDalsy3H91pDazgD5QIlmaCCI94MDKX9x1Y/MTbsCqf7ZML+cxLzY
+    hbU2xGrITKXXwGurjVhH+VHdMWOq8K7UXX09euSCekPBpiB5Dt5Bn88pMxg5v251
+    Ro0dxralRihTkF6aGthI4gPwB6owi3S3BYqQmP10wdxPiyYhWdrKMgLHfDn5sdY7
+    lmayh9mWrvxCPqXr59EBwc4xCTsmSMHEqIe1JwIDAQABAoIBAAPEf05bhl82he09
+    G1flMKq96Ggwy6HMiTmqi2Je/9sQmjgb/xpWbcdrtE2exgw7imUXvzp6azTKl/y7
+    kE06OqpmOkzmLJsOWjtZgkuMN7PA64dUDFu9L1KwwUl1wVuzuxwWpdDWUbxa1Uga
+    U1CDe9VtBwNHOIHF0K7pTbQeaTbq9Mgit72N7bcIq4xR9pY24ud6bZUvwmFJ4Tf8
+    m5m63Et99UB9DUIZWJcHJvlJhbV2wDiDVvOzNE2xFhW52pL1MbDKf+3qf46ZkBuI
+    GvdH4xnyOJW72kCtD2iB9hD/R2bmrGJLc6I9wyyj0Es7MG4FBYWV/lhJIJi0HtSd
+    W7MUY4ECgYEA//hCDrKhUftKEnTIwgR+vSJ6Oob5rGpB3yaw9gj4hlA4hp4rxS+i
+    vxtolcsOfGBb3JxGZpvFq0bu5OF9aYKMEZcA41bIgoI0Gu0mvPXZRFNtx3X8vtUA
+    +cKO+LNzLWIbizPO2LYViYN5Dg7sqpXVYtsYVRDr2Dcvr0ZQwjmU9UcCgYEApqEJ
+    JazJZXush2DB+xn8oVAJDdvUStpvGIIpeFsAvPqbRbcTMXfExqtMjxSUoI+iKXFP
+    iMl/7reCANuF5WwtoLN8ENRmW7ZTahJZSqn5b+KGmk2GbxvVrg6YamBFmbm3mjNv
+    CtUFQXoDyLQwIEKlxnCmB9llegQD8d+D9OJSsSECgYAuMGwrHszBcGjzX6OCbzE3
+    i+smeIjBNgNg8yhnnULLadppYE1hrbDeb2G19ghNJU4uRvzlMyK+P3SIVLA+w9Hm
+    sqr0WwqfkkM4wKaG3o4wKCXdIktTXDhq2VLXSfp0rAlwWw7uSB0mzVSg1syaE6OH
+    zSVc5ErKn1q5dCTKh317rQKBgFNbQekv+/whl1iOBdxozqGgGTdunk/n4CXBj59e
+    3wqqz5xbjmVzxeOg9AarxAJieDwFLEWAj9hKwuVM7DmuGVFIGKuOpboBhs8MaNDa
+    ISdgifeNCtBwez+8m3Czwn25k2i3jDg+AogT0urHgT/SN34DAnvwvDwC4DpSl3+c
+    7MMhAoGAbU35GvtRN/On0I+iOJCrOLXyjf0CWiAJrrhaHustETZGMHi7YMx+nr0Q
+    l0TzyIp/ZXOrdrnK978wry567UvGSiqsbcR7ekGXc1tT/QXJUBxa4/9k9MDGIshA
+    nVDOtQwvBIzqHYXKJ0lASd/Ojeh4tIqD/o/ueQYyQDCiRnaa6mc=
+    -----END RSA PRIVATE KEY-----
+
+
+app:
+  password-reset:
+    expiry-minutes: 15
+  frontend-url: http://localhost:3000
